@@ -7,7 +7,7 @@ from typing import Any
 
 import pandas as pd
 
-from src.ksic10 import classify_ksic10
+from src.ksic10 import classify_ksic10, compose_full_ksic_code
 from src.private_firm_mvp_v2 import _extract_region, _to_numeric
 
 
@@ -28,7 +28,10 @@ def load_catalog(path: Path = CATALOG_PATH) -> pd.DataFrame:
 
 
 def _read_one(spec: pd.Series) -> pd.DataFrame:
-    raw_path = Path(spec['raw_path'])
+    raw_path_value = spec.get("raw_path")
+    if not isinstance(raw_path_value, str) or not raw_path_value.strip():
+        raise FileNotFoundError(f"Missing dataset file path for: {spec.get('source_dataset')}")
+    raw_path = Path(raw_path_value)
     if not raw_path.exists():
         raise FileNotFoundError(f'Missing dataset file: {raw_path}')
     df = pd.read_csv(raw_path, encoding=spec['encoding'], low_memory=False, on_bad_lines='skip')
@@ -52,7 +55,16 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
     legal_form = _pick(df, spec['legal_form_col']).fillna('UNKNOWN')
     status_code = _to_numeric(_pick(df, spec['status_code_col']))
 
-    ksic = classify_ksic10(spec['ksic10_division_code'])
+    ksic_seed = spec.get("ksic10_full_code") or spec.get("ksic10_subclass_code") or spec.get("ksic10_class_code") or spec.get("ksic10_group_code") or spec.get("ksic10_division_code")
+    ksic = classify_ksic10(ksic_seed)
+    full_code = compose_full_ksic_code(
+        spec.get("ksic10_section_code"),
+        spec.get("ksic10_division_code"),
+        spec.get("ksic10_group_code"),
+        spec.get("ksic10_class_code"),
+        spec.get("ksic10_subclass_code"),
+        spec.get("ksic10_detail_code"),
+    )
 
     out = pd.DataFrame({
         'source_dataset': spec['source_dataset'],
@@ -80,9 +92,22 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
         'road_address_missing': road_address.isna().astype(int),
         'target_inactive': (status_code != 1).astype('Int64'),
         'target_future_closure_available': closure_date.notna().astype(int),
-        'ksic10_division_code': spec['ksic10_division_code'],
-        'ksic10_division_name': spec['ksic10_division_name'],
-        'ksic10_granularity': spec['ksic10_granularity'],
+        'ksic10_section_code': spec.get('ksic10_section_code'),
+        'ksic10_section_name': spec.get('ksic10_section_name'),
+        'ksic10_division_code': spec.get('ksic10_division_code'),
+        'ksic10_division_name': spec.get('ksic10_division_name'),
+        'ksic10_group_code': spec.get('ksic10_group_code'),
+        'ksic10_group_name': spec.get('ksic10_group_name'),
+        'ksic10_class_code': spec.get('ksic10_class_code'),
+        'ksic10_class_name': spec.get('ksic10_class_name'),
+        'ksic10_subclass_code': spec.get('ksic10_subclass_code'),
+        'ksic10_subclass_name': spec.get('ksic10_subclass_name'),
+        'ksic10_detail_code': spec.get('ksic10_detail_code'),
+        'ksic10_detail_name': spec.get('ksic10_detail_name'),
+        'ksic10_full_code': full_code,
+        'ksic10_mapping_level': spec.get('ksic10_mapping_level'),
+        'ksic10_mapping_status': spec.get('ksic10_mapping_status'),
+        'ksic10_detected_granularity': ksic.granularity,
         'ksic10_normalized_code': ksic.normalized_code,
     })
     return out
@@ -90,6 +115,8 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
 
 def build_full_industry_frame(catalog: pd.DataFrame | None = None) -> pd.DataFrame:
     catalog = load_catalog() if catalog is None else catalog
+    if "collection_status" in catalog.columns:
+        catalog = catalog.loc[catalog["collection_status"] == "ready"].copy()
     frames = []
     for _, spec in catalog.iterrows():
         frames.append(harmonize_one(_read_one(spec), spec))
@@ -106,11 +133,35 @@ def summarize(frame: pd.DataFrame) -> dict[str, Any]:
         .reset_index(name='rows')
         .sort_values(['ksic10_division_code', 'rows'])
     )
+    by_mapping_unit = (
+        frame.groupby(
+            [
+                'ksic10_full_code',
+                'ksic10_mapping_level',
+                'ksic10_section_name',
+                'ksic10_division_name',
+                'ksic10_group_name',
+                'ksic10_class_name',
+                'ksic10_subclass_name',
+            ],
+            dropna=False,
+        )
+        .size()
+        .reset_index(name='rows')
+        .sort_values(['ksic10_full_code', 'rows'])
+    )
     summary = {
         'rows': int(len(frame)),
         'source_datasets': sorted(frame['source_dataset'].dropna().unique().tolist()),
         'ksic10_division_count': int(frame['ksic10_division_code'].nunique(dropna=True)),
+        'ksic10_group_count': int(frame['ksic10_group_code'].nunique(dropna=True)),
+        'ksic10_class_count': int(frame['ksic10_class_code'].nunique(dropna=True)),
+        'ksic10_subclass_count': int(frame['ksic10_subclass_code'].nunique(dropna=True)),
+        'ksic10_full_code_count': int(frame['ksic10_full_code'].nunique(dropna=True)),
+        'ksic10_mapping_levels': frame['ksic10_mapping_level'].dropna().value_counts().to_dict(),
+        'ksic10_mapping_status': frame['ksic10_mapping_status'].dropna().value_counts().to_dict(),
         'by_ksic10_division': by_division.to_dict(orient='records'),
+        'by_ksic10_mapping_unit': by_mapping_unit.to_dict(orient='records'),
     }
     SUMMARY_PATH.parent.mkdir(parents=True, exist_ok=True)
     lines = [
@@ -119,9 +170,20 @@ def summarize(frame: pd.DataFrame) -> dict[str, Any]:
         f"- rows: {summary['rows']}",
         f"- source datasets: {', '.join(summary['source_datasets'])}",
         f"- KSIC10 divisions: {summary['ksic10_division_count']}",
+        f"- KSIC10 groups: {summary['ksic10_group_count']}",
+        f"- KSIC10 classes: {summary['ksic10_class_count']}",
+        f"- KSIC10 subclasses: {summary['ksic10_subclass_count']}",
+        f"- KSIC10 full-code values: {summary['ksic10_full_code_count']}",
+        '',
+        '## By KSIC10 Mapping Unit',
+    ]
+    for row in summary['by_ksic10_mapping_unit']:
+        best_name = row['ksic10_subclass_name'] or row['ksic10_class_name'] or row['ksic10_group_name'] or row['ksic10_division_name'] or row['ksic10_section_name']
+        lines.append(f"- {row['ksic10_full_code']} | level={row['ksic10_mapping_level']} | {best_name} | rows={row['rows']}")
+    lines.extend([
         '',
         '## By KSIC10 Division',
-    ]
+    ])
     for row in summary['by_ksic10_division']:
         lines.append(f"- {row['ksic10_division_code']} | {row['ksic10_division_name']} | rows={row['rows']}")
     SUMMARY_PATH.write_text('\n'.join(lines) + '\n', encoding='utf-8')

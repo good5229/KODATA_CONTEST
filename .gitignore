@@ -10,3 +10,5 @@ reports/*.md
 *.xlsx
 
 runtime/
+__pycache__/
+*.pyc
