@@ -1,0 +1,12 @@
+docs/
+word_docs/
+.DS_Store
+.venv/
+data/
+reports/*.csv
+reports/*.json
+reports/*.md
+*.xls
+*.xlsx
+
+runtime/

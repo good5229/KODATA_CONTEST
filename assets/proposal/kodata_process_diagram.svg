@@ -1,0 +1,68 @@
+<svg width="1520" height="780" viewBox="40 0 1520 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="980" fill="#F8FAFC"/>
+  <text x="800" y="64" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="34" font-weight="700" fill="#0F172A">비재무 공개데이터 기반 비상장기업 조기탐지 AI 구현 프로세스</text>
+
+  <rect x="70" y="160" width="250" height="210" rx="22" fill="#DBEAFE" stroke="#60A5FA" stroke-width="3"/>
+  <text x="195" y="200" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#1D4ED8">1. 입력 데이터</text>
+  <text x="95" y="238" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 공공 인허가·휴폐업</text>
+  <text x="95" y="270" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• OpenDART 기업개황</text>
+  <text x="95" y="302" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• KIPRIS 특허·상표</text>
+  <text x="95" y="334" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 나라장터·SGIS·BOK</text>
+
+  <rect x="370" y="160" width="250" height="210" rx="22" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/>
+  <text x="495" y="200" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#0369A1">2. 기업 정합</text>
+  <text x="395" y="238" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 기업명·주소 표준화</text>
+  <text x="395" y="270" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 업종·법인구분 정리</text>
+  <text x="395" y="302" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 지역코드·시점 매칭</text>
+  <text x="395" y="334" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 기업 단위 테이블 생성</text>
+
+  <rect x="670" y="160" width="250" height="210" rx="22" fill="#DCFCE7" stroke="#4ADE80" stroke-width="3"/>
+  <text x="795" y="200" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#15803D">3. 특징 생성</text>
+  <text x="695" y="238" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 기업 연령·상태변경</text>
+  <text x="695" y="270" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 특허·상표 활동성</text>
+  <text x="695" y="302" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 조달 참여·거래 지속성</text>
+  <text x="695" y="334" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 지역·산업·거시 변수</text>
+
+  <rect x="970" y="160" width="250" height="210" rx="22" fill="#FCE7F3" stroke="#F472B6" stroke-width="3"/>
+  <text x="1095" y="200" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#BE185D">4. 모델링</text>
+  <text x="995" y="238" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 기준 시점 설정</text>
+  <text x="995" y="270" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 1년 내 악화 라벨링</text>
+  <text x="995" y="302" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 조기탐지 분류모델 학습</text>
+  <text x="995" y="334" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 시계열·홀드아웃 검증</text>
+
+  <rect x="1270" y="160" width="260" height="210" rx="22" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <text x="1400" y="200" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#B45309">5. 출력</text>
+  <text x="1300" y="238" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 기업별 위험점수 산출</text>
+  <text x="1300" y="270" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 고위험군 우선순위 정렬</text>
+  <text x="1300" y="302" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 모니터링 대상 선별</text>
+  <text x="1300" y="334" font-family="Pretendard, Arial, sans-serif" font-size="17" fill="#1E293B">• 심사 참고지표 제공</text>
+
+  <path d="M320 265H362" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M354 257L370 265L354 273" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M620 265H662" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M654 257L670 265L654 273" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M920 265H962" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M954 257L970 265L954 273" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1220 265H1262" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1254 257L1270 265L1254 273" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="210" y="500" width="540" height="250" rx="24" fill="#FFF7ED" stroke="#FB923C" stroke-width="3"/>
+  <text x="480" y="546" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="28" font-weight="700" fill="#C2410C">현재 MVP 구현 범위</text>
+  <text x="245" y="592" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• 실제 공개데이터 수집·전처리</text>
+  <text x="245" y="628" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• 미래 악화 확률 기반 위험점수 산출</text>
+  <text x="245" y="664" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• 업종 확장 및 시계열 검증 수행</text>
+  <text x="245" y="700" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• 고위험군 선별까지 검증 완료</text>
+
+  <rect x="850" y="500" width="540" height="250" rx="24" fill="#EEF2FF" stroke="#818CF8" stroke-width="3"/>
+  <text x="1120" y="546" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="28" font-weight="700" fill="#4338CA">본선 확장 모듈</text>
+  <text x="885" y="592" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• SHAP/중요도 기반 위험요인 추출</text>
+  <text x="885" y="628" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• 템플릿 기반 설명 리포트 생성</text>
+  <text x="885" y="664" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• 필요 시 경량 LLM 요약 보조</text>
+  <text x="885" y="700" font-family="Pretendard, Arial, sans-serif" font-size="21" fill="#1E293B">• KoDATA 데이터 결합 후 정교화</text>
+
+  <path d="M1400 378V438H480V492" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M472 476L480 492L488 476" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1400 378V438H1120V492" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1112 476L1120 492L1128 476" stroke="#64748B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

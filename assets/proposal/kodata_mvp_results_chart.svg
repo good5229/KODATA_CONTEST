@@ -1,0 +1,39 @@
+<svg width="1500" height="900" viewBox="0 0 1500 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1500" height="900" fill="#F8FAFC"/>
+  <text x="750" y="70" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="34" font-weight="700" fill="#0F172A">공개데이터 기반 MVP 검증 결과</text>
+  <text x="750" y="110" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">실데이터 기반 단계별 검증 결과, 미래 폐업 조기탐지 가능성을 확인</text>
+  <line x1="150" y1="710" x2="1360" y2="710" stroke="#334155" stroke-width="3"/>
+  <line x1="150" y1="180" x2="150" y2="710" stroke="#334155" stroke-width="3"/>
+  <line x1="150" y1="604" x2="1360" y2="604" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="150" y1="498" x2="1360" y2="498" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="150" y1="392" x2="1360" y2="392" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="150" y1="286" x2="1360" y2="286" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="150" y1="180" x2="1360" y2="180" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="130" y="710" text-anchor="end" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">0.0</text>
+  <text x="130" y="604" text-anchor="end" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">0.2</text>
+  <text x="130" y="498" text-anchor="end" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">0.4</text>
+  <text x="130" y="392" text-anchor="end" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">0.6</text>
+  <text x="130" y="286" text-anchor="end" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">0.8</text>
+  <text x="130" y="180" text-anchor="end" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">1.0</text>
+  <rect x="250" y="284" width="160" height="426" rx="18" fill="#60A5FA"/>
+  <rect x="520" y="223" width="160" height="487" rx="18" fill="#2563EB"/>
+  <rect x="790" y="362" width="160" height="348" rx="18" fill="#34D399"/>
+  <rect x="1060" y="345" width="160" height="365" rx="18" fill="#10B981"/>
+  <text x="330" y="265" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="28" font-weight="700" fill="#0F172A">0.804</text>
+  <text x="600" y="204" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="28" font-weight="700" fill="#0F172A">0.917</text>
+  <text x="870" y="343" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="28" font-weight="700" fill="#0F172A">0.657</text>
+  <text x="1140" y="326" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="28" font-weight="700" fill="#0F172A">0.689</text>
+  <text x="330" y="760" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A">V1</text>
+  <text x="330" y="792" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">단일 업종 현재 상태</text>
+  <text x="600" y="760" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A">V2</text>
+  <text x="600" y="792" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">복수 업종 현재 상태</text>
+  <text x="870" y="760" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A">V3</text>
+  <text x="870" y="792" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">복수 업종 미래 폐업</text>
+  <text x="1140" y="760" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A">V4</text>
+  <text x="1140" y="792" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#475569">이종 업종 확장 미래 폐업</text>
+  <rect x="1080" y="180" width="290" height="118" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1225" y="218" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">핵심 메시지</text>
+  <text x="1105" y="250" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#334155">• 실데이터 기반 MVP 검증 완료</text>
+  <text x="1105" y="278" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#334155">• 미래 폐업 예측도 무작위 초과</text>
+  <text x="150" y="860" font-family="Pretendard, Arial, sans-serif" font-size="18" fill="#64748B">지표: ROC-AUC 기준 / V4는 일반음식점 실데이터 샘플 추가 결과</text>
+</svg>

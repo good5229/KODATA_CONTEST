@@ -1,0 +1,12 @@
+{
+  "default_pause_seconds": 3,
+  "cooldown_after_error_seconds": 1800,
+  "round_limit": 3,
+  "retry_backoff_seconds": [30, 120, 600],
+  "resume_state_path": "runtime/collection_state.json",
+  "notes": [
+    "Do not force coverage for industries whose KSIC mapping is unclear.",
+    "Collect ready/high-priority datasets first.",
+    "If repeated API or download failures occur, stop the round, wait, and resume later."
+  ]
+}
