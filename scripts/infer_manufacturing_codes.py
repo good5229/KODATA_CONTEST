@@ -45,6 +45,20 @@ TARGET_SOURCES = [
         'industry_name_col': '업종명',
         'output_path': Path('data/raw/public/manufacturing/jeonju_manufacturing_factories_inferred.csv'),
     },
+    {
+        'name': 'siheung',
+        'input_path': Path('data/raw/public/manufacturing/siheung_manufacturing_factories.csv'),
+        'encoding': 'cp949',
+        'industry_name_col': '업종명',
+        'output_path': Path('data/raw/public/manufacturing/siheung_manufacturing_factories_inferred.csv'),
+    },
+    {
+        'name': 'changwon',
+        'input_path': Path('data/raw/public/manufacturing/changwon_manufacturing_factories.csv'),
+        'encoding': 'utf-8-sig',
+        'industry_name_col': '업종명',
+        'output_path': Path('data/raw/public/manufacturing/changwon_manufacturing_factories_inferred.csv'),
+    },
 ]
 
 
