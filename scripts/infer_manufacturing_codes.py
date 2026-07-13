@@ -59,6 +59,13 @@ TARGET_SOURCES = [
         'industry_name_col': '업종명',
         'output_path': Path('data/raw/public/manufacturing/changwon_manufacturing_factories_inferred.csv'),
     },
+    {
+        'name': 'hadong',
+        'input_path': Path('data/raw/public/manufacturing/hadong_manufacturing_factories.csv'),
+        'encoding': 'cp949',
+        'industry_name_col': '업종명',
+        'output_path': Path('data/raw/public/manufacturing/hadong_manufacturing_factories_inferred.csv'),
+    },
 ]
 
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from numbers import Integral, Real
 from typing import Any
@@ -155,6 +156,10 @@ def normalize_ksic_code(value: Any) -> str | None:
 
 
 def extract_primary_ksic_code(value: Any) -> str | None:
+    if value is not None and not isinstance(value, (Integral, Real)):
+        first_match = re.search(r'\d+', str(value))
+        if first_match:
+            return first_match.group(0)
     normalized = normalize_ksic_code(value)
     if normalized is None:
         return None
