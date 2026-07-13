@@ -2,6 +2,9 @@ docs/
 word_docs/
 .DS_Store
 .venv/
+.env
+.env.*
+!.env.example
 data/
 reports/*.csv
 reports/*.json
