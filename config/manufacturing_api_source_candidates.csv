@@ -1,0 +1,4 @@
+source_id,source_name,provider,source_type,access_status,auth_required,expected_columns,coverage_value,next_action,notes
+gg_factory_api,경기도_공장등록 현황,경기도,linked_api,reviewed,unknown,"회사명,공장주소,대표연락처,주요생산품,업종명,종업원수,위도,경도",high,inspect_linked_download_or_api,"경기데이터드림 링크형 원천으로 공공데이터포털 직접 게이트웨이 API가 아님"
+chungnam_factory_api,충청남도_공장(제조업체)현황,충청남도,openapi,reviewed,yes,"ENT_NM,INST_DADDR,TOBIZ_NM,GDS_NM,TELNO,PVSN_INST_NM,CRTR_YMD",high,collect_if_service_key_available,"공공데이터포털 serviceKey 필요; 업종코드는 없어 업종명 기반 추론 필요"
+kicox_factory_production_api,한국산업단지공단_공장등록생산정보조회서비스,한국산업단지공단,openapi,reviewed,yes,"cmpnyNm,rnAdres,allEmplyCo,frstFctryRegistDe,indutyNm,mainProductCn,rprsntvIndutyCode,indutyCodes,irsttNm",very_high,collect_if_service_key_available,"팩토리온 기반 전국성 원천이지만 조회 조건과 serviceKey 필요"
