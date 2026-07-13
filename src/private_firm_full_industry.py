@@ -7,6 +7,7 @@ from typing import Any
 
 import pandas as pd
 
+from src.address_korea import parse_korean_address
 from src.ksic10 import (
     classify_ksic10,
     compose_full_ksic_code,
@@ -56,6 +57,7 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
     closure_date = pd.to_datetime(_pick(df, spec['closure_date_col']), errors='coerce')
     last_modified = pd.to_datetime(_pick(df, spec['last_modified_col']), errors='coerce')
     road_address = _pick(df, spec['road_address_col'])
+    address_parts = road_address.map(parse_korean_address)
     business_name = _pick(df, spec['business_name_col'])
     subtype = _pick(df, spec['subtype_col']).fillna('UNKNOWN')
     legal_form = _pick(df, spec['legal_form_col']).fillna('UNKNOWN')
@@ -122,6 +124,9 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
         'closure_date': closure_date,
         'last_modified_at': last_modified,
         'road_address': road_address,
+        'address_sido': address_parts.map(lambda item: item.sido),
+        'address_sigungu': address_parts.map(lambda item: item.sigungu),
+        'address_eupmyeondong': address_parts.map(lambda item: item.eupmyeondong),
         'phone_number': _pick(df, spec['phone_col']),
         'legal_form': legal_form,
         'subtype': subtype,
