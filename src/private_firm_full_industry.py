@@ -7,7 +7,13 @@ from typing import Any
 
 import pandas as pd
 
-from src.ksic10 import classify_ksic10, compose_full_ksic_code
+from src.ksic10 import (
+    classify_ksic10,
+    compose_full_ksic_code,
+    extract_primary_ksic_code,
+    infer_division_name,
+    infer_section_code_from_division,
+)
 from src.private_firm_mvp_v2 import _extract_region, _to_numeric
 
 
@@ -55,16 +61,56 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
     legal_form = _pick(df, spec['legal_form_col']).fillna('UNKNOWN')
     status_code = _to_numeric(_pick(df, spec['status_code_col']))
 
-    ksic_seed = spec.get("ksic10_full_code") or spec.get("ksic10_subclass_code") or spec.get("ksic10_class_code") or spec.get("ksic10_group_code") or spec.get("ksic10_division_code")
-    ksic = classify_ksic10(ksic_seed)
-    full_code = compose_full_ksic_code(
-        spec.get("ksic10_section_code"),
-        spec.get("ksic10_division_code"),
-        spec.get("ksic10_group_code"),
-        spec.get("ksic10_class_code"),
-        spec.get("ksic10_subclass_code"),
-        spec.get("ksic10_detail_code"),
-    )
+    dynamic_ksic_col = spec.get("ksic10_source_code_col")
+    if isinstance(dynamic_ksic_col, str) and dynamic_ksic_col and dynamic_ksic_col in df.columns:
+        primary_codes = _pick(df, dynamic_ksic_col).map(extract_primary_ksic_code)
+        ksic_dynamic = primary_codes.map(classify_ksic10)
+        section_code = ksic_dynamic.map(lambda item: item.section_code or infer_section_code_from_division(item.division_code))
+        expected_section = spec.get('ksic10_section_code')
+        if isinstance(expected_section, str) and expected_section:
+            valid_mask = section_code.fillna(expected_section) == expected_section
+            primary_codes = primary_codes.where(valid_mask)
+            ksic_dynamic = primary_codes.map(classify_ksic10)
+            section_code = ksic_dynamic.map(lambda item: item.section_code or infer_section_code_from_division(item.division_code))
+        division_code = ksic_dynamic.map(lambda item: item.division_code)
+        group_code = ksic_dynamic.map(lambda item: item.group_code)
+        class_code = ksic_dynamic.map(lambda item: item.class_code)
+        subclass_code = ksic_dynamic.map(lambda item: item.subclass_code)
+        normalized_code = ksic_dynamic.map(lambda item: item.normalized_code)
+        detected_granularity = ksic_dynamic.map(lambda item: item.granularity)
+        full_code = [
+            compose_full_ksic_code(sec, div, grp, cls, subcls)
+            for sec, div, grp, cls, subcls in zip(section_code, division_code, group_code, class_code, subclass_code)
+        ]
+        source_name = _pick(df, spec.get('ksic10_source_name_col')) if isinstance(spec.get('ksic10_source_name_col'), str) else pd.Series(pd.NA, index=df.index)
+        section_name = spec.get('ksic10_section_name')
+        division_name = division_code.map(infer_division_name)
+        group_name = pd.Series(pd.NA, index=df.index)
+        class_name = source_name.where(class_code.notna(), pd.NA)
+        subclass_name = source_name.where(subclass_code.notna(), class_name)
+    else:
+        ksic_seed = spec.get("ksic10_full_code") or spec.get("ksic10_subclass_code") or spec.get("ksic10_class_code") or spec.get("ksic10_group_code") or spec.get("ksic10_division_code")
+        ksic = classify_ksic10(ksic_seed)
+        section_code = spec.get('ksic10_section_code')
+        division_code = spec.get('ksic10_division_code')
+        group_code = spec.get('ksic10_group_code')
+        class_code = spec.get('ksic10_class_code')
+        subclass_code = spec.get('ksic10_subclass_code')
+        normalized_code = ksic.normalized_code
+        detected_granularity = ksic.granularity
+        full_code = compose_full_ksic_code(
+            spec.get("ksic10_section_code"),
+            spec.get("ksic10_division_code"),
+            spec.get("ksic10_group_code"),
+            spec.get("ksic10_class_code"),
+            spec.get("ksic10_subclass_code"),
+            spec.get("ksic10_detail_code"),
+        )
+        section_name = spec.get('ksic10_section_name')
+        division_name = spec.get('ksic10_division_name')
+        group_name = spec.get('ksic10_group_name')
+        class_name = spec.get('ksic10_class_name')
+        subclass_name = spec.get('ksic10_subclass_name')
 
     out = pd.DataFrame({
         'source_dataset': spec['source_dataset'],
@@ -92,23 +138,23 @@ def harmonize_one(df: pd.DataFrame, spec: pd.Series) -> pd.DataFrame:
         'road_address_missing': road_address.isna().astype(int),
         'target_inactive': (status_code != 1).astype('Int64'),
         'target_future_closure_available': closure_date.notna().astype(int),
-        'ksic10_section_code': spec.get('ksic10_section_code'),
-        'ksic10_section_name': spec.get('ksic10_section_name'),
-        'ksic10_division_code': spec.get('ksic10_division_code'),
-        'ksic10_division_name': spec.get('ksic10_division_name'),
-        'ksic10_group_code': spec.get('ksic10_group_code'),
-        'ksic10_group_name': spec.get('ksic10_group_name'),
-        'ksic10_class_code': spec.get('ksic10_class_code'),
-        'ksic10_class_name': spec.get('ksic10_class_name'),
-        'ksic10_subclass_code': spec.get('ksic10_subclass_code'),
-        'ksic10_subclass_name': spec.get('ksic10_subclass_name'),
+        'ksic10_section_code': section_code,
+        'ksic10_section_name': section_name,
+        'ksic10_division_code': division_code,
+        'ksic10_division_name': division_name,
+        'ksic10_group_code': group_code,
+        'ksic10_group_name': group_name,
+        'ksic10_class_code': class_code,
+        'ksic10_class_name': class_name,
+        'ksic10_subclass_code': subclass_code,
+        'ksic10_subclass_name': subclass_name,
         'ksic10_detail_code': spec.get('ksic10_detail_code'),
         'ksic10_detail_name': spec.get('ksic10_detail_name'),
         'ksic10_full_code': full_code,
         'ksic10_mapping_level': spec.get('ksic10_mapping_level'),
         'ksic10_mapping_status': spec.get('ksic10_mapping_status'),
-        'ksic10_detected_granularity': ksic.granularity,
-        'ksic10_normalized_code': ksic.normalized_code,
+        'ksic10_detected_granularity': detected_granularity,
+        'ksic10_normalized_code': normalized_code,
     })
     return out
 
