@@ -66,6 +66,20 @@ TARGET_SOURCES = [
         'industry_name_col': '업종명',
         'output_path': Path('data/raw/public/manufacturing/hadong_manufacturing_factories_inferred.csv'),
     },
+    {
+        'name': 'gongju',
+        'input_path': Path('data/raw/public/manufacturing/gongju_manufacturing_factories.csv'),
+        'encoding': 'cp949',
+        'industry_name_col': '업종명',
+        'output_path': Path('data/raw/public/manufacturing/gongju_manufacturing_factories_inferred.csv'),
+    },
+    {
+        'name': 'yeongdeok',
+        'input_path': Path('data/raw/public/manufacturing/yeongdeok_manufacturing_factories.csv'),
+        'encoding': 'cp949',
+        'industry_name_col': '업종명',
+        'output_path': Path('data/raw/public/manufacturing/yeongdeok_manufacturing_factories_inferred.csv'),
+    },
 ]
 
 
