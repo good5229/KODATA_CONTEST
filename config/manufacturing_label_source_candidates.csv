@@ -1,0 +1,4 @@
+source_id,source_name,provider,source_type,access_status,auth_required,expected_columns,label_type,coverage_value,next_action,notes
+siheung_factory_cancel,경기도 시흥시_공장등록취소현황,경기도 시흥시,file,downloaded,no,"단지명,회사명,공장대표주소(도로명),업종명,취소일",factory_registration_cancel,medium,link_to_active_factory_registry_by_name_address,"취소일이 있어 폐업/위험 이벤트의 약한 라벨로 활용 가능; 현재 시흥 지역 한정이므로 지역 편향 주의"
+chungnam_factory_api_status,충청남도_공장(제조업체)현황,충청남도,openapi,reviewed,yes,"ENT_NM,INST_DADDR,TOBIZ_NM,GDS_NM,CRTR_YMD",active_registry_snapshot,high,compare_future_snapshots_if_service_key_available,"취소 직접 라벨은 아니지만 시점별 스냅샷 차분으로 이탈 후보를 만들 수 있음"
+kicox_factory_production_api_status,한국산업단지공단_공장등록생산정보조회서비스,한국산업단지공단,openapi,reviewed,yes,"cmpnyNm,rnAdres,frstFctryRegistDe,indutyNm,rprsntvIndutyCode,indutyCodes,irsttNm",active_registry_snapshot,very_high,compare_future_snapshots_if_service_key_available,"전국성 팩토리온 기반 원천으로 추정되며 serviceKey 확보 시 등록/삭제 변화를 추적하는 라벨 후보"
